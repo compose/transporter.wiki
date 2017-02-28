@@ -1,6 +1,6 @@
 ## Contents:
 
-* About
+* About Transporter
 * Commands
 * Configuration
 * Pipelines
