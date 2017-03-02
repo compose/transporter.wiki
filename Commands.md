@@ -50,7 +50,7 @@ sink                 elasticsearch   https://username:password@hostname:port
 source               mongodb         
 ```
 
-### About
+### about
 
 `transporter about`
 
