@@ -1,8 +1,7 @@
-
-## init
+### init
 
 ```
-transporter init [source adapter name] [sink adapter name]
+transporter init [source adaptor name] [sink adaptor name]
 ```
 
 Generates a basic `transporter.yaml` and `pipeline.js` file in the current directory.
@@ -36,7 +35,7 @@ $
 Edit the `transporter.yaml` file to configure the source and sink nodes. The `pipeline.js` file will
 also need to be edited to set the namespace.
 
-## list
+### list
 
 ```
 transporter list [--config transporterconfig.yaml]
@@ -51,6 +50,22 @@ sink                 elasticsearch   https://username:password@hostname:port
 source               mongodb         
 ```
 
+### About
+
+`transporter about`
+
+Lists all the adaptors currently available.
+
+_Example_
+```
+elasticsearch - an elasticsearch sink adaptor
+file - an adaptor that reads / writes files
+mongodb - a mongodb adaptor that functions as both a source and a sink
+postgres - a postgres adaptor that functions as both a source and a sink
+rethinkdb - a rethinkdb adaptor that functions as both a source and a sink
+transformer - an adaptor that transforms documents using a javascript function
+```
+
 ### run
 
 ```
@@ -59,7 +74,7 @@ transporter run [--config transporterconfig.yaml] [-log.level "info"] <applicati
 
 Runs the pipeline script file which has its name given as the final parameter. 
 
-## test
+### test
 
 ```
 transporter test [--config transporterconfig.yaml] [-log.level "info"] <application.js>
@@ -68,7 +83,7 @@ transporter test [--config transporterconfig.yaml] [-log.level "info"] <applicat
 Evaluates and connects the pipeline, sources and sinks. Establishes connections but does not run.
 Prints out the state of connections at the end. Useful for debugging new configurations.
 
-## eval
+### eval
 
 ```
 transporter test [--config transporterconfig.yaml] [-log.level "info"] 'JavaScript'
