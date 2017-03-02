@@ -102,7 +102,7 @@ transporter test [--config transporterconfig.yaml] [-log.level "info"] 'JavaScri
 Runs the pipeline script found in the final parameter string. It needs to be a single string and properly escaped.
 
 
-#### switches
+### switches
 
 `-config transporterconfig.yaml` - overrides the `transporter.yaml` default for the configuration file.
 
