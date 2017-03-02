@@ -1,3 +1,13 @@
+## Transporter commands
+
+* [init](#init) - Configure Transporter
+* [about](#about) - List available adaptors
+* [run](#run) - Run Transporter
+* [test](#test) - Test Transporter configuration
+* [eval](#eval) - Run Transporter with inline JavaScript
+
+See also [command line switches](#switches)
+
 ### init
 
 ```
