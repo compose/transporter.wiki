@@ -7,9 +7,10 @@ Welcome to the Transporter wiki, home of information about the non-stodgy ETL-li
 * [Commands](https://github.com/compose/transporter/wiki/Commands)
 * [Adaptors](https://github.com/compose/transporter/wiki/Adaptors)
 * [Messages](https://github.com/compose/transporter/wiki/Messages)
-* Transformers
-* Pipelines
+* [Transformers](https://github.com/compose/transporter/wiki/Transformers)
 * Configuration
+* Pipelines
+
 
 
 
