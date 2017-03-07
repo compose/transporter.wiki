@@ -1,4 +1,4 @@
-Messages within Transporter are emitted by Sources as data is read, consumed by Sinks as data to be written and are manipulated by Transformers. The Message itself is a JavaScript data object comprised of four fields.
+Messages within Transporter are emitted by Sources as data is read and consumed by Sinks as data to be written. They are manipulated by Transformers. The Message itself is a JavaScript data object comprised of four fields.
 
 ## data
 
