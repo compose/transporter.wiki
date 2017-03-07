@@ -1,3 +1,5 @@
+[[images/transporter-rounded.png]]
+
 Welcome to the Transporter wiki, home of information about the non-stodgy ETL-like tool Transporter.
 
 ## Contents:
