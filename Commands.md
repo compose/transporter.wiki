@@ -2,9 +2,10 @@
 
 * [init](#init) - Configure Transporter
 * [about](#about) - List available adaptors
+* [list](#list) - List all configured nodes
 * [run](#run) - Run Transporter
 * [test](#test) - Test Transporter configuration
-* [eval](#eval) - Run Transporter with inline JavaScript
+* [eval](#eval) - Run Transporter with inline JavaScript (depracated)
 
 See also [command line switches](#switches)
 
@@ -100,6 +101,8 @@ transporter test [--config transporterconfig.yaml] [-log.level "info"] 'JavaScri
 ```
 
 Runs the pipeline script found in the final parameter string. It needs to be a single string and properly escaped.
+
+Note: This command is depracated and will be removed post version 0.2.0.
 
 
 ### switches
