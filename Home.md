@@ -1,4 +1,4 @@
-[[images/transporter-rounded.png]]
+<img src="https://github.com/compose/transporter/wiki/images/transporter-rounded.png" align="right"/>
 
 Welcome to the Transporter wiki, home of information about the non-stodgy ETL-like tool Transporter.
 
