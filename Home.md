@@ -3,13 +3,13 @@ Welcome to the Transporter wiki, home of information about the non-stodgy ETL-li
 
 ## Contents:
 
-* [[About Transporter]]
-* [Commands](https://github.com/compose/transporter/wiki/Commands)
-* [Adaptors](https://github.com/compose/transporter/wiki/Adaptors)
-* [Messages](https://github.com/compose/transporter/wiki/Messages)
-* [Transformers](https://github.com/compose/transporter/wiki/Transformers)
-* Configuration
-* Pipelines
+* [[About Transporter]] - An overview of the Transporter
+* [[Commands]] - The commands that drive the Transporter
+* [[Adaptors]] - How data gets in and out of the Transporter
+* [[Messages]] - How data travels within the Transporter
+* [[Transformers]] - How data can be mutated by the Transporter
+* [[Configuration]] - The `transporter.yaml` file and how the Transporter is defined
+* [[Pipelines]] - The `pipeline.js` file and How the Transporter is connected
 
 
 
