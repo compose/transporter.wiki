@@ -1,1 +1,1 @@
-Transporter is open source, built by the good people of Compose.
+Transporter is open source, built by the good people of Compose (and you, if you want to contribute).
