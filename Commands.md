@@ -63,7 +63,7 @@ mongodb - a mongodb adaptor that functions as both a source and a sink
 postgres - a postgres adaptor that functions as both a source and a sink
 rabbitmq - an adaptor that handles publish/subscribe messaging with RabbitMQ
 rethinkdb - a rethinkdb adaptor that functions as both a source and a sink
-$ transporter030 about rethinkdb
+$ transporter about rethinkdb
 rethinkdb - a rethinkdb adaptor that functions as both a source and a sink
 
  Sample configuration:
