@@ -1,11 +1,11 @@
 ## Transporter commands
 
+As of version 0.3.0, Transporter supports the following commands:
+
 * [init](#init) - Configure Transporter
-* [list](#list) - List all configured nodes
 * [about](#about) - List available adaptors
 * [run](#run) - Run Transporter
 * [test](#test) - Test Transporter configuration
-* [eval](#eval) - Run Transporter with inline JavaScript (depracated)
 
 See also [command line switches](#switches)
 
@@ -15,98 +15,85 @@ See also [command line switches](#switches)
 transporter init [source adaptor name] [sink adaptor name]
 ```
 
-Generates a basic `transporter.yaml` and `pipeline.js` file in the current directory.
+Generates a basic `pipeline.js` file in the current directory.
 
 _Example_ 
 ```
 $ transporter init mongodb elasticsearch
-$ cat transporter.yaml
-nodes:
-  source:
-    type: mongodb
-    uri: ${MONGODB_URI} 
-    # timeout: 30s
-    # tail: false
-    # ssl: false
-    # cacerts: ["/path/to/cert.pem"]
-    # wc: 1
-    # fsync: false
-    # bulk: false
-  sink:
-    type: elasticsearch
-    uri: https://username:password@hostname:port
-    # timeout: 10s # defaults to 30s
-    # aws_access_key: XXX # used for signing requests to AWS Elasticsearch service
-    # aws_access_secret: XXX # used for signing requests to AWS Elasticsearch service
-$ cat pipeline.js`
-Source({name:"source", namespace:"test./.*/"}).save({name:"sink", namespace:"test./.*/"})
-$
+Writing pipeline.js...
+$ cat pipeline.js
+var source = mongodb({
+  "uri": "${MONGODB_URI}"
+  // "timeout": "30s",
+  // "tail": false,
+  // "ssl": false,
+  // "cacerts": ["/path/to/cert.pem"],
+  // "wc": 1,
+  // "fsync": false,
+  // "bulk": false,
+  // "collection_filters": "{}"
+})
+
+var sink = elasticsearch({
+  "uri": "${ELASTICSEARCH_URI}"
+  // "timeout": "10s", // defaults to 30s
+  // "aws_access_key": "ABCDEF", // used for signing requests to AWS Elasticsearch service
+  // "aws_access_secret": "ABCDEF" // used for signing requests to AWS Elasticsearch service
+})
+
+t.Source(source).Save(sink)
+// t.Source("source", source).Save("sink", sink)
+// t.Source("source", source, "/.*/").Save("sink", sink, "/.*/")
 ```
 
-Edit the `transporter.yaml` file to configure the source and sink nodes. The `pipeline.js` file will
-also need to be edited to set the namespace.
-
-### list
-
-```
-transporter list [--config transporterconfig.yaml]
-```
-
-List prints the currently configured nodes in the transporter.yaml file.
-
-_Example_
-```
-Name                 Type            URI
-sink                 elasticsearch   https://username:password@hostname:port
-source               mongodb         
-```
+Edit the `pipeline.js` file to configure the source and sink. Uncomment the version of the pipeline command at the end that best suits the complexity of your use case.
 
 ### about
 
-`transporter about`
+`transporter about [adaptor name]`
 
-Lists all the adaptors currently available.
+Lists all the adaptors currently available. Given an adaptor name as a parameter, about will provide configuration details for that adaptor.
 
 _Example_
 ```
+$ transporter about
 elasticsearch - an elasticsearch sink adaptor
 file - an adaptor that reads / writes files
 mongodb - a mongodb adaptor that functions as both a source and a sink
 postgres - a postgres adaptor that functions as both a source and a sink
+rabbitmq - an adaptor that handles publish/subscribe messaging with RabbitMQ
 rethinkdb - a rethinkdb adaptor that functions as both a source and a sink
-transformer - an adaptor that transforms documents using a javascript function
+$ transporter030 about rethinkdb
+rethinkdb - a rethinkdb adaptor that functions as both a source and a sink
+
+ Sample configuration:
+{
+   "uri": "${RETHINKDB_URI}"
+  // "timeout": "30s",
+  // "tail": false,
+  // "ssl": false,
+  // "cacerts": ["/path/to/cert.pem"]
+}
+$
 ```
+
 
 ### run
 
 ```
-transporter run [--config transporterconfig.yaml] [-log.level "info"] <application.js>
+transporter run [-log.level "info"] [<application.js>]
 ```
 
-Runs the pipeline script file which has its name given as the final parameter. 
+Runs the pipeline script file which has its name given as the final parameter. If not given, run defaults to using `pipeline.js`.
 
 ### test
 
 ```
-transporter test [--config transporterconfig.yaml] [-log.level "info"] <application.js>
+transporter test [-log.level "info"] [<application.js>]
 ```
 
-Evaluates and connects the pipeline, sources and sinks. Establishes connections but does not run.
-Prints out the state of connections at the end. Useful for debugging new configurations.
-
-### eval
-
-```
-transporter test [--config transporterconfig.yaml] [-log.level "info"] 'JavaScript'
-```
-
-Runs the pipeline script found in the final parameter string. It needs to be a single string and properly escaped.
-
-Note: This command is depracated and will be removed post version 0.2.0.
-
+Evaluates and connects the pipeline, sources and sinks. If not given, run defaults to using `pipeline.js`. Establishes connections but does not run. Prints out the state of connections at the end. Useful for debugging new configurations.
 
 ### switches
-
-`-config transporterconfig.yaml` - overrides the `transporter.yaml` default for the configuration file.
 
 `-log.level "info"` - sets the logging level. Default is info; can be debug or error.
