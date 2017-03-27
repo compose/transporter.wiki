@@ -1,0 +1,3 @@
+## Why are there two JavaScript interpreters available?
+
+Transporter was initially developed using the Otto JavaScript engine. We've begun the process of migrating to the newer Goja JavaScript engine which is, on initial testing, faster and more modern implementation with more integration points. To allow for backward compatibility, at this point in development, we are shipping with both JavaScript engines. If users express satisfaction in production with Goja as the JavaScript engine, we expect to deprecate and eventually removed Otto.
