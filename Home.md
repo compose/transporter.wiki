@@ -8,8 +8,8 @@ Welcome to the Transporter wiki, home of information about the non-stodgy ETL-li
 * [[Adaptors]] - How data gets in and out of the Transporter
 * [[Messages]] - How data travels within the Transporter
 * [[Transformers]] - How data can be mutated by the Transporter
-* [[Configuration]] - The `transporter.yaml` file and how the Transporter is defined
-* [[Pipelines]] - The `pipeline.js` file and how the Transporter is connected
+* [[Configuration]] - The `pipeline.js` file and configuring the Transporter
+* [[Pipelines]] - How pipelines and namespace work
 
 
 
