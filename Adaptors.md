@@ -21,7 +21,7 @@ The RethinkDB adaptor can read and write to RethinkDB databases.  Messages are c
 
 The file adaptor can read (Source) and write (Sink) disk files, standard in/out or pipes. When writing, the adaptor writes a single JSON string generated from the Message contents. When reading, the adaptor assumes each line read is a JSON object, parses it and populates the Message with the result.
 
-## transformer
+## rabbitmq
 
-Although listed as an adaptor, the Transformer is a special case of Adaptor for running JavaScript functions on messages. As such, it has its own section in the Wiki.
+The RabbitMQ adaptor handles publish/subscribe messages to and from the Transporter. It reads and writes message bodies as JSON objects encoded as strings. The routing key for RabbitMQ can be set in the configuration or extracted from a named field in the messages.
 
