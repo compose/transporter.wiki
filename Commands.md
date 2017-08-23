@@ -6,6 +6,8 @@ As of version 0.3.0, Transporter supports the following commands:
 * [about](#about) - List available adaptors
 * [run](#run) - Run Transporter
 * [test](#test) - Test Transporter configuration
+* [xlog](#xlog) - Manage the commit log
+* [offset](#offset) - Manage the offsets for sinks (see xlog)
 
 See also [command line switches](#switches)
 
@@ -93,6 +95,22 @@ transporter test [-log.level "info"] [<application.js>]
 ```
 
 Evaluates and connects the pipeline, sources and sinks. If not given, run defaults to using `pipeline.js`. Establishes connections but does not run. Prints out the state of connections at the end. Useful for debugging new configurations.
+
+### xlog
+
+```
+transporter xlog --log_dir=/path/to/log oldest|current|show [OFFSET]
+```
+
+TBD
+
+### offset
+
+```
+transporter offset --log_dir=/path/to/log list|show|mark|delete [SINK] [OFFSET]
+```
+
+TBD
 
 ### switches
 
